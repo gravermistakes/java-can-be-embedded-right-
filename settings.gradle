@@ -1,1 +1,11 @@
 include ':app', ':termux-shared', ':terminal-emulator', ':terminal-view'
+
+// Sorora Mechanica — agent layer. Dependencies point downward only:
+// core <- vault <- inference <- rag <- modules <- net <- app
+include ':sorora-core',
+        ':sorora-vault',
+        ':sorora-inference',
+        ':sorora-rag',
+        ':sorora-modules',
+        ':sorora-net',
+        ':sorora-app'
