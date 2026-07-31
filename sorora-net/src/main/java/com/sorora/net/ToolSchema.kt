@@ -27,7 +27,7 @@ internal class SchemaBuilder {
         enum: List<String>? = null,
         default: String? = null,
     ) = prop(name, "string", description, required) {
-        if (enum != null) put("enum", JsonArray(enum.map(::JsonPrimitive)))
+        if (enum != null) put("enum", JsonArray(enum.map { JsonPrimitive(it) }))
         if (default != null) put("default", default)
     }
 
@@ -82,7 +82,7 @@ internal class SchemaBuilder {
     fun build(): String = buildJsonObject {
         put("type", "object")
         put("properties", JsonObject(properties))
-        put("required", JsonArray(required.map(::JsonPrimitive)))
+        put("required", JsonArray(required.map { JsonPrimitive(it) }))
         put("additionalProperties", false)
     }.toString()
 }
